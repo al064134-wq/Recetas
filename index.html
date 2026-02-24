@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio - Mi Recetario</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: #f4f4f9; color: #333; }
+        header { background-color: #ff6b6b; color: white; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: bold; text-decoration: none; color: white; }
+        .btn-login { background-color: white; color: #ff6b6b; padding: 0.5rem 1rem; text-decoration: none; border-radius: 5px; font-weight: bold; }
+        main { padding: 2rem 5%; }
+        .search-section { text-align: center; margin-bottom: 3rem; }
+        .search-form { display: flex; justify-content: center; gap: 10px; margin-top: 1rem; flex-wrap: wrap; }
+        .search-form input, .search-form select { padding: 0.5rem; border: 1px solid #ccc; border-radius: 5px; }
+        .search-form button { padding: 0.5rem 1.5rem; background-color: #ff6b6b; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        .recipes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; margin-bottom: 2rem; }
+        .recipe-card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 8px rgba(0,0,0,0.1); transition: transform 0.3s; }
+        .recipe-card:hover { transform: translateY(-5px); }
+        .recipe-img { width: 100%; height: 200px; object-fit: cover; }
+        .recipe-info { padding: 1rem; }
+        .category-badge { background-color: #ff9f43; color: white; padding: 0.2rem 0.5rem; border-radius: 3px; font-size: 0.8rem; }
+        .recipe-info h2 { margin: 10px 0; font-size: 1.2rem; }
+        .date { font-size: 0.8rem; color: #777; margin-bottom: 10px; }
+        .btn-view { display: block; text-align: center; width: 100%; padding: 0.5rem; background-color: #ff6b6b; color: white; text-decoration: none; border-radius: 5px; }
+        .pagination { display: flex; justify-content: center; gap: 15px; align-items: center; }
+        .pagination button { padding: 0.5rem 1rem; cursor: pointer; border: 1px solid #ccc; background: white; border-radius: 5px;}
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">🍳 Mi Recetario</a>
+        <nav>
+            <a href="crear-receta.html" style="color:white; margin-right: 15px; text-decoration: none;">+ Crear Receta</a>
+            <a href="login.html" class="btn-login">Iniciar Sesión / Registro</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="search-section">
+            <h1>Encuentra tu receta ideal</h1>
+            <form id="searchForm" class="search-form">
+                <input type="text" id="keyword" placeholder="Palabra clave (ej. Pollo)">
+                <select id="category">
+                    <option value="">Todas las categorías</option>
+                    <option value="postres">Postres</option>
+                    <option value="plato-fuerte">Plato Fuerte</option>
+                </select>
+                <input type="text" id="author" placeholder="Autor">
+                <input type="date" id="date" title="Fecha de publicación">
+                <button type="button" onclick="alert('Filtrando recetas...')">Buscar</button>
+            </form>
+        </section>
+
+        <section class="recipes-grid">
+            <article class="recipe-card">
+                <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500" alt="Plato saludable" class="recipe-img">
+                <div class="recipe-info">
+                    <span class="category-badge">Plato Fuerte</span>
+                    <h2>Ensalada Mediterránea</h2>
+                    <p>Por: Alan</p>
+                    <p class="date">Publicado: 23 Feb 2026</p>
+                    <a href="receta.html" class="btn-view">Ver receta y opinar</a>
+                </div>
+            </article>
+
+            <article class="recipe-card">
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500" alt="Pizza" class="recipe-img">
+                <div class="recipe-info">
+                    <span class="category-badge">Plato Fuerte</span>
+                    <h2>Pizza Margarita</h2>
+                    <p>Por: Chef Luigi</p>
+                    <p class="date">Publicado: 20 Feb 2026</p>
+                    <a href="receta.html" class="btn-view">Ver receta y opinar</a>
+                </div>
+            </article>
+        </section>
+        
+        <div class="pagination">
+            <button>&laquo; Anterior</button>
+            <span>Página 1</span>
+            <button>Siguiente &raquo;</button>
+        </div>
+    </main>
+</body>
+</html>

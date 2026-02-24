@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Crear Receta - Mi Recetario</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: #f4f4f9; padding: 2rem; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        h1 { color: #ff6b6b; margin-bottom: 1.5rem; text-align: center; }
+        .form-group { margin-bottom: 1.5rem; }
+        label { display: block; font-weight: bold; margin-bottom: 0.5rem; color: #444;}
+        input[type="text"], select { width: 100%; padding: 0.8rem; border: 1px solid #ccc; border-radius: 5px; }
+        
+        /* Editor WYSIWYG */
+        .wysiwyg-toolbar { background: #eee; padding: 10px; border: 1px solid #ccc; border-bottom: none; border-radius: 5px 5px 0 0; display: flex; gap: 5px;}
+        .wysiwyg-toolbar button { padding: 5px 10px; cursor: pointer; border: 1px solid #ddd; background: white; border-radius: 3px;}
+        .wysiwyg-editor { width: 100%; height: 200px; border: 1px solid #ccc; padding: 15px; overflow-y: auto; border-radius: 0 0 5px 5px; background: #fff;}
+        
+        /* Galería */
+        .gallery-preview { display: flex; gap: 15px; margin-top: 15px; flex-wrap: wrap; }
+        .img-box { border: 3px solid transparent; width: 120px; height: 120px; background: #ddd; display: flex; align-items: center; justify-content: center; cursor: pointer; text-align: center; font-size: 0.9rem; border-radius: 8px; transition: 0.2s;}
+        .img-box:hover { opacity: 0.8; }
+        .img-box.main-photo { border-color: #ff6b6b; background: #ffebeb; color: #ff6b6b; font-weight: bold;}
+        
+        .btn-submit { background: #ff6b6b; color: white; padding: 12px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 1.1rem; width: 100%; font-weight: bold; margin-top: 1rem;}
+        .back-link { display: block; text-align: center; margin-top: 1rem; color: #888; text-decoration: none;}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Escribe tu Receta</h1>
+        <form>
+            <div class="form-group">
+                <label>Título de la receta</label>
+                <input type="text" placeholder="Ej. Tacos al Pastor">
+            </div>
+
+            <div class="form-group">
+                <label>Categoría</label>
+                <select style="margin-bottom: 10px;">
+                    <option>Selecciona una existente...</option>
+                    <option>Desayuno</option>
+                    <option>Comida</option>
+                </select>
+                <input type="text" placeholder="+ O crea una nueva categoría escribiéndola aquí...">
+            </div>
+
+            <div class="form-group">
+                <label>Instrucciones</label>
+                <div class="wysiwyg-toolbar">
+                    <button type="button" onclick="document.execCommand('bold')"><b>B</b></button>
+                    <button type="button" onclick="document.execCommand('italic')"><i>I</i></button>
+                    <button type="button" onclick="document.execCommand('insertUnorderedList')">Lista</button>
+                </div>
+                <div class="wysiwyg-editor" contenteditable="true">
+                    Escribe aquí los pasos e ingredientes de tu receta...
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Galería de Imágenes</label>
+                <input type="file" multiple accept="image/*" style="display:block; margin-bottom: 10px;">
+                <small style="color:#666;">Haz clic en una imagen de la galería para marcarla como la <b>Foto Principal</b>.</small>
+                <div class="gallery-preview">
+                    <div class="img-box main-photo" onclick="setMain(this)">Foto 1<br>(Principal)</div>
+                    <div class="img-box" onclick="setMain(this)">Foto 2</div>
+                    <div class="img-box" onclick="setMain(this)">Foto 3</div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Estado</label>
+                <select>
+                    <option value="borrador">Guardar como Borrador</option>
+                    <option value="publicada">Publicar Receta</option>
+                </select>
+            </div>
+
+            <button type="button" class="btn-submit" onclick="alert('Receta guardada. Lista para enviar a la API.')">Guardar Receta</button>
+            <a href="index.html" class="back-link">Cancelar y volver al inicio</a>
+        </form>
+    </div>
+
+    <script>
+        // Lógica visual para seleccionar la foto principal
+        function setMain(element) {
+            let boxes = document.querySelectorAll('.img-box');
+            boxes.forEach(box => {
+                box.classList.remove('main-photo');
+                box.innerHTML = box.innerHTML.replace('<br>(Principal)', '');
+            });
+            element.classList.add('main-photo');
+            if(!element.innerHTML.includes('(Principal)')) {
+                element.innerHTML += '<br>(Principal)';
+            }
+        }
+    </script>
+</body>
+</html>
